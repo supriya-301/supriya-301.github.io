@@ -2,1001 +2,891 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Supriya Yadav — Electrical Engineering undergraduate at IIT Kanpur, interested in AI, machine learning, autonomous systems and wireless communications." />
-  <meta name="theme-color" content="#090e1b" />
-  <title>Supriya Yadav | Portfolio</title>
-
-  <style>
-    :root {
-      --bg: #090e1b;
-      --panel: #111a2b;
-      --panel2: #0e1727;
-      --line: #25334a;
-      --text: #e8edf7;
-      --muted: #a8b4c8;
-      --blue: #83b8ff;
-      --cyan: #77ded5;
-      --max: 1120px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 88px;
-    }
-
-    body {
-      font-family: Inter, ui-sans-serif, system-ui,
-        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(
-        ellipse at 80% 0%,
-        #142542 0%,
-        transparent 38%
-      ), var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .wrap {
-      width: min(90%, var(--max));
-      margin: auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #090e1bef;
-      border-bottom: 1px solid #25334a;
-      backdrop-filter: blur(16px);
-    }
-
-    nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      font-weight: 800;
-      letter-spacing: .08em;
-      font-size: 1.05rem;
-    }
-
-    .brand span {
-      color: var(--blue);
-    }
-
-    .navlinks {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: .88rem;
-    }
-
-    .navlinks a:hover {
-      color: #fff;
-    }
-
-    .hero {
-      padding: 112px 0 94px;
-      max-width: var(--max);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      border: 1px solid #365173;
-      background: #14243b;
-      color: #b9d8ff;
-      padding: 7px 13px;
-      border-radius: 99px;
-      font-size: .77rem;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      background: var(--cyan);
-      border-radius: 50%;
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 7vw, 5.6rem);
-      line-height: 1.04;
-      letter-spacing: -.055em;
-      margin: 25px 0 20px;
-      max-width: 900px;
-    }
-
-    h1 span {
-      background: linear-gradient(100deg, #8fc5ff, #83e2d8);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-
-    .lead {
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-      color: #b5c2d6;
-      max-width: 760px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 13px;
-      flex-wrap: wrap;
-      margin-top: 31px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 11px 18px;
-      border-radius: 9px;
-      font-weight: 650;
-      font-size: .92rem;
-      border: 1px solid var(--line);
-      transition: .2s;
-    }
-
-    .btn.primary {
-      background: #8abfff;
-      color: #07111f;
-      border-color: #8abfff;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
-    }
-
-    .quickfacts {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 36px;
-    }
-
-    .pill {
-      border: 1px solid var(--line);
-      background: #101a2a;
-      color: #b9c7da;
-      border-radius: 8px;
-      padding: 7px 11px;
-      font-size: .82rem;
-    }
-
-    section {
-      padding: 76px 0;
-      border-top: 1px solid #1d2a3e;
-    }
-
-    .section-head {
-      margin-bottom: 27px;
-    }
-
-    .kicker {
-      color: var(--cyan);
-      font-size: .75rem;
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      font-weight: 700;
-    }
-
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      letter-spacing: -.035em;
-      margin-top: 5px;
-    }
-
-    .section-desc {
-      color: var(--muted);
-      max-width: 760px;
-      margin-top: 7px;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.3fr .7fr;
-      gap: 22px;
-    }
-
-    .panel,
-    .card {
-      background: linear-gradient(145deg, #121d30, #0e1727);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 25px;
-    }
-
-    .panel p {
-      color: #b8c4d6;
-    }
-
-    .statgrid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .stat {
-      padding: 17px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #101a2a;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.35rem;
-      color: #fff;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: .8rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px;
-    }
-
-    .card {
-      transition: transform .2s, border-color .2s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: #5379a7;
-    }
-
-    .card .type {
-      color: var(--cyan);
-      font-size: .72rem;
-      letter-spacing: .12em;
-      font-weight: 750;
-      text-transform: uppercase;
-      margin-bottom: 9px;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      line-height: 1.35;
-      margin-bottom: 9px;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: .93rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 15px;
-    }
-
-    .tag {
-      font-size: .72rem;
-      color: #c7d8ee;
-      border: 1px solid #344760;
-      border-radius: 6px;
-      padding: 4px 8px;
-      background: #142238;
-    }
-
-    .timeline {
-      display: grid;
-      gap: 15px;
-    }
-
-    .timeline .card {
-      position: relative;
-    }
-
-    .timeline h3 {
-      margin-bottom: 3px;
-    }
-
-    .meta {
-      color: var(--blue);
-      font-size: .83rem;
-      margin-bottom: 9px;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .skill {
-      padding: 9px 13px;
-      background: #111d30;
-      border: 1px solid #2b3d56;
-      border-radius: 8px;
-      color: #c8d7eb;
-      font-size: .88rem;
-    }
-
-    .contact {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .contact p {
-      color: var(--muted);
-      max-width: 650px;
-    }
-
-    .contactlinks {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .contactlinks a {
-      color: #a9d0ff;
-      border: 1px solid #344b69;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: .88rem;
-    }
-
-    .contactlinks a:hover {
-      background: #172943;
-    }
-
-    footer {
-      padding: 28px 0;
-      color: #77869d;
-      text-align: center;
-      font-size: .82rem;
-      border-top: 1px solid #1d2a3e;
-    }
-
-    @media(max-width:760px) {
-      nav {
-        padding: 14px 0;
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .navlinks {
-        gap: 12px;
-      }
-
-      .hero {
-        padding: 76px 0;
-      }
-
-      .about-grid,
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .statgrid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      section {
-        padding: 58px 0;
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Supriya Yadav | IIT Kanpur | AI, Machine Learning, Software Engineering and Research">
+<meta name="theme-color" content="#090e1b">
+<title>Supriya Yadav | Portfolio</title>
+
+<style>
+:root {
+  --bg: #090e1b;
+  --panel: #111a2b;
+  --line: #25334a;
+  --text: #e8edf7;
+  --muted: #a8b4c8;
+  --blue: #83b8ff;
+  --cyan: #77ded5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: radial-gradient(ellipse at 80% 0%, #142542, transparent 40%), var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(90%, 1120px);
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #090e1bef;
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(15px);
+}
+
+nav {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+.navlinks {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.navlinks a:hover {
+  color: white;
+}
+
+/* HERO */
+
+.hero {
+  padding: 110px 0 90px;
+}
+
+.eyebrow {
+  display: inline-block;
+  border: 1px solid #365173;
+  background: #14243b;
+  color: #b9d8ff;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: .8rem;
+  letter-spacing: .08em;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  margin: 25px 0;
+  max-width: 900px;
+}
+
+h1 span {
+  background: linear-gradient(100deg, #8fc5ff, #83e2d8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  font-size: 1.15rem;
+  color: #b5c2d6;
+  max-width: 760px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 19px;
+  border-radius: 9px;
+  font-weight: 650;
+  border: 1px solid var(--line);
+  transition: .2s;
+}
+
+.btn.primary {
+  background: var(--blue);
+  color: #07111f;
+  border-color: var(--blue);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.quickfacts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.pill {
+  background: #101a2a;
+  border: 1px solid var(--line);
+  color: #b9c7da;
+  padding: 7px 11px;
+  border-radius: 8px;
+  font-size: .82rem;
+}
+
+/* COMMON SECTIONS */
+
+section {
+  padding: 75px 0;
+  border-top: 1px solid #1d2a3e;
+}
+
+.section-head {
+  margin-bottom: 27px;
+}
+
+.kicker {
+  color: var(--cyan);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-weight: 700;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin-top: 5px;
+  letter-spacing: -.035em;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 760px;
+  margin-top: 7px;
+}
+
+.panel,
+.card {
+  background: linear-gradient(145deg, #121d30, #0e1727);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.panel p,
+.card p {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.card {
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: #5379a7;
+}
+
+.card .type {
+  color: var(--cyan);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  font-weight: 750;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 9px;
+  line-height: 1.4;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.tag {
+  font-size: .72rem;
+  color: #c7d8ee;
+  border: 1px solid #344760;
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: #142238;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 20px;
+}
+
+.about-grid .panel p {
+  color: #b8c4d6;
+}
+
+.statgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #101a2a;
+}
+
+.stat strong {
+  display: block;
+  font-size: 1.3rem;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+/* EXPERIENCE */
+
+.timeline {
+  display: grid;
+  gap: 15px;
+}
+
+.meta {
+  color: var(--blue);
+  font-size: .85rem;
+  margin-bottom: 9px;
+}
+
+/* SKILLS */
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill {
+  padding: 9px 13px;
+  background: #111d30;
+  border: 1px solid #2b3d56;
+  border-radius: 8px;
+  color: #c8d7eb;
+  font-size: .88rem;
+}
+
+/* CONTACT */
+
+.contactlinks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.contactlinks a {
+  color: #a9d0ff;
+  border: 1px solid #344b69;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: .88rem;
+  transition: .2s;
+}
+
+.contactlinks a:hover {
+  background: #172943;
+  border-color: var(--blue);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 28px 0;
+  color: #77869d;
+  text-align: center;
+  font-size: .82rem;
+  border-top: 1px solid #1d2a3e;
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+  nav {
+    padding: 15px 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navlinks {
+    gap: 12px;
+  }
+
+  .hero {
+    padding: 75px 0;
+  }
+
+  .about-grid,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
+<!-- NAVIGATION -->
 
-  <div class="topbar">
-    <nav class="wrap">
-      <a class="brand" href="#home">SUPRIYA<span>.</span></a>
+<div class="topbar">
+<nav class="wrap">
+  <a class="brand" href="#home">SUPRIYA<span>.</span></a>
 
-      <div class="navlinks">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#research">Research</a>
-        <a href="#projects">Projects</a>
-        <a href="#leadership">Leadership</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#research">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+</div>
+
+<!-- HERO -->
+
+<header class="wrap hero" id="home">
+
+  <div class="eyebrow">
+    Electrical Engineering · IIT Kanpur
   </div>
 
-  <!-- HERO SECTION -->
+  <h1>
+    Building at the intersection of
+    <span>AI, systems</span> and engineering.
+  </h1>
 
-  <header class="wrap hero" id="home">
+  <p class="lead">
+    I'm Supriya Yadav, an undergraduate at IIT Kanpur
+    interested in large language models, machine learning,
+    autonomous systems and wireless communications.
+    I enjoy turning technical ideas into practical systems
+    through experimentation and engineering.
+  </p>
 
-    <div class="eyebrow">
-      <span class="dot"></span>
-      Electrical Engineering · IIT Kanpur
+  <div class="hero-actions">
+    <a class="btn primary" href="#projects">
+      Explore My Work ↘
+    </a>
+
+    <a class="btn" href="Resume%20%286%29.pdf" target="_blank" rel="noopener">
+      View Resume ↗
+    </a>
+  </div>
+
+  <div class="quickfacts">
+    <span class="pill">IIT Kanpur</span>
+    <span class="pill">AI / ML</span>
+    <span class="pill">LLM Applications</span>
+    <span class="pill">Wireless Communications</span>
+  </div>
+
+</header>
+
+<main>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker">A little about me</div>
+    <h2 class="section-title">About</h2>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="panel">
+      <p>
+        I am a third-year undergraduate in the Department
+        of Electrical Engineering at the Indian Institute
+        of Technology Kanpur. My work and interests span
+        applied machine learning, LLM-powered applications,
+        autonomous systems, hardware security and wireless
+        network analysis. I enjoy approaching problems
+        from first principles, building prototypes and
+        evaluating them through experiments and data.
+      </p>
+
+      <br>
+
+      <p>
+        Outside technical work, I contribute to campus-wide
+        initiatives through the Outreach Cell at IIT Kanpur,
+        coordinating teams and collaborating with institute
+        stakeholders.
+      </p>
     </div>
 
-    <h1>
-      Building at the intersection of
-      <span>AI, systems</span> and engineering.
-    </h1>
+    <div class="statgrid">
+      <div class="stat">
+        <strong>7+</strong>
+        <span>Academic semesters of learning</span>
+      </div>
 
-    <p class="lead">
-      I'm Supriya Yadav, an undergraduate at IIT Kanpur
-      interested in large language models, machine learning,
-      autonomous systems and wireless communications.
-      I enjoy turning technical ideas into practical systems
-      through experimentation and engineering.
+      <div class="stat">
+        <strong>93%</strong>
+        <span>Class XII · CBSE</span>
+      </div>
+
+      <div class="stat">
+        <strong>96.2%</strong>
+        <span>Class X · CBSE</span>
+      </div>
+
+      <div class="stat">
+        <strong>40+</strong>
+        <span>Secretaries led in campus events</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker">Professional journey</div>
+    <h2 class="section-title">Experience</h2>
+  </div>
+
+  <div class="timeline">
+
+    <article class="card">
+      <div class="type">Software Development</div>
+      <h3>SDE Intern — Samsung Research Institute Delhi</h3>
+      <div class="meta">Samsung Research Institute Delhi (SRID)</div>
+      <p>
+        Software Development Engineering Intern.
+        Looking forward to contributing to engineering
+        projects and learning from research-driven
+        product development teams.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="type">Operations · Education Technology</div>
+      <h3>Operations Intern — Edggi</h3>
+      <div class="meta">May 2025 – July 2025</div>
+      <p>
+        Worked on making quality education more accessible.
+        Helped design functional workflows, created
+        educational content spanning multiple exams
+        and topics, and contributed to student outreach.
+      </p>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker">Questions I explore</div>
+    <h2 class="section-title">Research Interests</h2>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="type">01 · Generative AI</div>
+      <h3>Large Language Models & Agentic AI</h3>
+      <p>
+        LLM fine-tuning, tool-using systems,
+        natural-language interfaces, agent reliability
+        and evaluation.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="type">02 · Intelligent Systems</div>
+      <h3>Autonomous Systems</h3>
+      <p>
+        Natural-language-driven control, planning,
+        safety constraints and autonomous decision-making.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="type">03 · Communications</div>
+      <h3>Wireless & Terahertz Networks</h3>
+      <p>
+        Network performance, SINR, coverage probability,
+        stochastic geometry and simulation-based analysis.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="type">04 · Hardware Security</div>
+      <h3>Machine Learning for Hardware Security</h3>
+      <p>
+        Modeling and analysis of Physical Unclonable
+        Functions (PUFs), challenge-response behavior
+        and learning-based attacks.
+      </p>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker">Selected work</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-desc">
+      A combination of software, machine learning,
+      security and analytical projects.
+    </p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="type">Generative AI · Web Development</div>
+      <h3>Web Genie — AI Website Generator</h3>
+      <p>
+        Developed an AI-powered system that generates
+        web applications from natural-language prompts.
+        Fine-tuned Hugging Face models using LoRA and
+        QLoRA and integrated the model through a Flask
+        backend with a React-based frontend.
+      </p>
+      <div class="tags">
+        <span class="tag">LLMs</span>
+        <span class="tag">LoRA / QLoRA</span>
+        <span class="tag">Flask</span>
+        <span class="tag">React</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="type">Autonomous Systems · LLMs</div>
+      <h3>Natural Language Command & Control for UAVs</h3>
+      <p>
+        Developed an LLM-based navigation framework
+        to translate natural-language instructions into
+        UAV trajectories. Integrated ArduPilot SITL
+        and MAVLink with safety constraints.
+      </p>
+      <div class="tags">
+        <span class="tag">LLMs</span>
+        <span class="tag">ArduPilot</span>
+        <span class="tag">MAVLink</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="type">Hardware Security · CS771</div>
+      <h3>Bit-in-the-Middle Attack on Arbiter PUFs</h3>
+      <p>
+        Built a latent-variable learning framework
+        to recover a 17-bit Arbiter PUF from tampered
+        challenge-response pairs. Implemented a
+        probabilistic Hard-EM approach and achieved
+        99.75% test accuracy.
+      </p>
+      <div class="tags">
+        <span class="tag">Hard-EM</span>
+        <span class="tag">Latent Variables</span>
+        <span class="tag">Machine Learning</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="type">Machine Learning · CS771</div>
+      <h3>Hamming Physical Unclonable Function (PUF)</h3>
+      <p>
+        Designed a 288-dimensional feature model
+        for 32-bit Hamming PUFs. Evaluated Linear SVC
+        and Logistic Regression, achieving 99.8%
+        accuracy on the test set.
+      </p>
+      <div class="tags">
+        <span class="tag">SVC</span>
+        <span class="tag">Logistic Regression</span>
+        <span class="tag">Feature Engineering</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="type">Finance · Data Analytics</div>
+      <h3>Option Fiesta — NIFTY Options Platform</h3>
+      <p>
+        Developed a web-based NIFTY options platform
+        using MACD, Bollinger Bands, ATR and Stochastic
+        indicators. Explored options strategies,
+        historical backtesting and volatility analysis.
+      </p>
+      <div class="tags">
+        <span class="tag">Financial Analytics</span>
+        <span class="tag">Technical Indicators</span>
+        <span class="tag">Backtesting</span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="type">Wireless Communications · Simulation</div>
+      <h3>Terahertz Communication Network Analysis</h3>
+      <p>
+        Explored simulation-based analysis of Terahertz
+        wireless networks, including coverage probability,
+        SINR thresholds, interference and stochastic
+        geometry-based modeling.
+      </p>
+      <div class="tags">
+        <span class="tag">MATLAB</span>
+        <span class="tag">Stochastic Geometry</span>
+        <span class="tag">SINR</span>
+      </div>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- LEADERSHIP -->
+
+<section id="leadership">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker">Beyond the classroom</div>
+    <h2 class="section-title">Leadership & Initiatives</h2>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="type">Outreach Cell · IIT Kanpur</div>
+      <h3>Manager, Campus Events</h3>
+      <p>
+        Led a team of 40+ secretaries, coordinated
+        with institute stakeholders and supported
+        institute-wide outreach and alumni engagement.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="type">Alumni Engagement</div>
+      <h3>Alumni Buddy Program</h3>
+      <p>
+        Helped execute a programme connecting students
+        with alumni mentors for guidance and engagement.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="type">Institute Outreach</div>
+      <h3>Pan-India Open House</h3>
+      <p>
+        Contributed to expanding the initiative across
+        multiple cities, supporting outreach to
+        prospective students.
+      </p>
+    </article>
+
+    <article class="card">
+      <div class="type">Events & Partnerships</div>
+      <h3>Startup Master Class & GCC Summit</h3>
+      <p>
+        Helped organise a Startup Master Class bringing
+        together investors and startups, and contributed
+        to initiatives involving Global Capability Centres.
+      </p>
+    </article>
+
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker">Tools of the trade</div>
+    <h2 class="section-title">Technical Skills</h2>
+  </div>
+
+  <div class="skills">
+    <span class="skill">Python</span>
+    <span class="skill">C</span>
+    <span class="skill">C++</span>
+    <span class="skill">R</span>
+    <span class="skill">HTML</span>
+    <span class="skill">CSS</span>
+    <span class="skill">TensorFlow</span>
+    <span class="skill">NumPy</span>
+    <span class="skill">Pandas</span>
+    <span class="skill">Matplotlib</span>
+    <span class="skill">Seaborn</span>
+    <span class="skill">Scikit-learn</span>
+    <span class="skill">NLTK</span>
+    <span class="skill">React</span>
+    <span class="skill">Node.js</span>
+    <span class="skill">Flask</span>
+    <span class="skill">Hugging Face</span>
+    <span class="skill">OpenCV</span>
+    <span class="skill">Git & GitHub</span>
+    <span class="skill">MATLAB</span>
+    <span class="skill">Cadence Virtuoso</span>
+    <span class="skill">AutoCAD</span>
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="wrap">
+
+  <div class="section-head">
+    <div class="kicker">Get in touch</div>
+    <h2 class="section-title">Let's connect.</h2>
+  </div>
+
+  <div class="panel">
+
+    <p>
+      I'm open to conversations about research,
+      software engineering, AI/ML projects and
+      meaningful collaborations. Feel free to reach out.
     </p>
 
-    <div class="hero-actions">
-      <a class="btn primary" href="#projects">
-        Explore my work ↘
+    <div class="contactlinks">
+
+      <!-- EMAIL -->
+      <a href="mailto:supriya24@iitk.ac.in">
+        Email ↗
       </a>
 
-      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">
-        View résumé ↗
+      <!-- GITHUB -->
+      <a
+        href="https://github.com/supriya-301"
+        target="_blank"
+        rel="noopener"
+      >
+        GitHub ↗
       </a>
+
+      <!-- LINKEDIN -->
+      <a
+        href="https://www.linkedin.com/feed/foryou/"
+        target="_blank"
+        rel="noopener"
+      >
+        LinkedIn ↗
+      </a>
+
+      <!-- RESUME -->
+      <a
+        href="Resume%20%286%29.pdf"
+        target="_blank"
+        rel="noopener"
+      >
+        Download Resume ↓
+      </a>
+
     </div>
 
-    <div class="quickfacts">
-      <span class="pill">IIT Kanpur · Electrical Engineering</span>
-      <span class="pill">AI / ML</span>
-      <span class="pill">LLM Applications</span>
-      <span class="pill">Wireless Communications</span>
-    </div>
-
-  </header>
-
-  <main>
-
-    <!-- ABOUT SECTION -->
-
-    <section id="about">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="kicker">A little about me</div>
-          <h2 class="section-title">About</h2>
-        </div>
-
-        <div class="about-grid">
-
-          <div class="panel">
-            <p>
-              I am a third-year undergraduate in the Department
-              of Electrical Engineering at the Indian Institute
-              of Technology Kanpur. My work and interests span
-              applied machine learning, LLM-powered applications,
-              autonomous systems, hardware security and wireless
-              network analysis. I like approaching problems from
-              first principles, building prototypes and evaluating
-              them with experiments and data.
-            </p>
-
-            <br>
-
-            <p>
-              Outside technical work, I contribute to campus-wide
-              initiatives through the Outreach Cell at IIT Kanpur,
-              coordinating teams and collaborating with institute
-              stakeholders.
-            </p>
-          </div>
-
-          <div class="statgrid">
-
-            <div class="stat">
-              <strong>7.43 / 10</strong>
-              <span>Current CPI listed on résumé</span>
-            </div>
-
-            <div class="stat">
-              <strong>93%</strong>
-              <span>Class XII · CBSE</span>
-            </div>
-
-            <div class="stat">
-              <strong>96.2%</strong>
-              <span>Class X · CBSE</span>
-            </div>
-
-            <div class="stat">
-              <strong>40+</strong>
-              <span>Secretaries led in campus events</span>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE SECTION -->
-
-    <section id="experience">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="kicker">Professional journey</div>
-          <h2 class="section-title">Experience</h2>
-          <p class="section-desc">
-            Industry experience and upcoming role.
-          </p>
-        </div>
-
-        <div class="timeline">
-
-          <article class="card">
-            <div class="type">Incoming · Software Development</div>
-
-            <h3>
-              SDE Intern — Samsung Research Institute Delhi
-            </h3>
-
-            <div class="meta">
-              Samsung Research Institute Delhi (SRID)
-            </div>
-
-            <p>
-              Incoming Software Development Engineering Intern.
-              Looking forward to contributing to engineering
-              projects and learning from research-driven
-              product development teams.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="type">Operations · Education technology</div>
-
-            <h3>Operations Intern — Edggi</h3>
-
-            <div class="meta">May 2025 – July 2025</div>
-
-            <p>
-              Worked on making quality education more accessible.
-              Helped design 5+ functional workflows, created
-              educational content spanning 10+ exams and 15+
-              topics, and contributed to outreach that reached
-              200+ students across 10+ remote cities.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- RESEARCH SECTION -->
-
-    <section id="research">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="kicker">Questions I explore</div>
-          <h2 class="section-title">Research Interests</h2>
-
-          <p class="section-desc">
-            Topics connecting my project work and continuing
-            technical interests.
-          </p>
-        </div>
-
-        <div class="grid">
-
-          <article class="card">
-            <div class="type">01 · Generative AI</div>
-            <h3>Large Language Models & Agentic AI</h3>
-            <p>
-              LLM fine-tuning, tool-using systems,
-              natural-language interfaces, agent reliability
-              and evaluation.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="type">02 · Intelligent systems</div>
-            <h3>Autonomous Systems</h3>
-            <p>
-              Natural-language-driven control, planning,
-              safety constraints and autonomous
-              decision-making.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="type">03 · Communications</div>
-            <h3>Wireless & Terahertz Networks</h3>
-            <p>
-              Network performance, SINR, coverage probability,
-              stochastic geometry and simulation-based analysis.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="type">04 · Hardware security</div>
-            <h3>Machine Learning for Hardware Security</h3>
-            <p>
-              Modeling and analysis of Physical Unclonable
-              Functions (PUFs), challenge-response behavior
-              and learning-based attacks.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-
-    <section id="projects">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="kicker">Selected work</div>
-          <h2 class="section-title">Projects</h2>
-
-          <p class="section-desc">
-            A combination of software, machine learning,
-            security and analytical projects.
-          </p>
-        </div>
-
-        <div class="grid">
-
-          <article class="card">
-            <div class="type">
-              Generative AI · Web development
-            </div>
-
-            <h3>Web Genie — AI Website Generator</h3>
-
-            <p>
-              Developed an AI-powered system that generates
-              web applications from natural-language prompts.
-              Fine-tuned Hugging Face models with LoRA and QLoRA
-              and integrated the model through a Flask backend
-              with a React-based frontend.
-            </p>
-
-            <div class="tags">
-              <span class="tag">LLMs</span>
-              <span class="tag">LoRA / QLoRA</span>
-              <span class="tag">Flask</span>
-              <span class="tag">React</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="type">
-              Autonomous systems · LLMs
-            </div>
-
-            <h3>
-              Natural Language Command & Control for UAVs
-            </h3>
-
-            <p>
-              Developed an LLM-based navigation framework
-              to translate natural-language instructions
-              into UAV trajectories. Integrated ArduPilot
-              SITL and MAVLink, with geofencing, altitude
-              constraints and collision-avoidance mechanisms.
-            </p>
-
-            <div class="tags">
-              <span class="tag">LLMs</span>
-              <span class="tag">ArduPilot</span>
-              <span class="tag">MAVLink</span>
-              <span class="tag">Safety-aware planning</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="type">
-              Hardware security · CS771 project
-            </div>
-
-            <h3>Bit-in-the-Middle Attack on Arbiter PUFs</h3>
-
-            <p>
-              Built a latent-variable learning framework
-              to recover a 17-bit Arbiter PUF from 8,000
-              tampered challenge-response pairs. Implemented
-              a probabilistic Hard-EM approach and achieved
-              99.75% test accuracy.
-            </p>
-
-            <div class="tags">
-              <span class="tag">Hard-EM</span>
-              <span class="tag">Latent-variable learning</span>
-              <span class="tag">NumPy</span>
-              <span class="tag">scikit-learn</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="type">
-              Machine learning · CS771 project
-            </div>
-
-            <h3>Hamming Physical Unclonable Function (PUF)</h3>
-
-            <p>
-              Designed a 288-dimensional feature model for
-              32-bit Hamming PUFs. Evaluated Linear SVC and
-              Logistic Regression, achieving 99.8% accuracy
-              on a 2,500-sample test set.
-            </p>
-
-            <div class="tags">
-              <span class="tag">Machine Learning</span>
-              <span class="tag">SVC</span>
-              <span class="tag">Logistic Regression</span>
-              <span class="tag">Feature engineering</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="type">
-              Finance · Data analytics
-            </div>
-
-            <h3>Option Fiesta — NIFTY Options Platform</h3>
-
-            <p>
-              Developed a web-based NIFTY options platform
-              using MACD, Bollinger Bands, ATR and Stochastic
-              indicators. Explored European and American
-              options, spread strategies, historical
-              backtesting and volatility analysis.
-            </p>
-
-            <div class="tags">
-              <span class="tag">Financial analytics</span>
-              <span class="tag">Technical indicators</span>
-              <span class="tag">Backtesting</span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="type">
-              Wireless communications · Simulation
-            </div>
-
-            <h3>Terahertz Communication Network Analysis</h3>
-
-            <p>
-              Explored simulation-based analysis of Terahertz
-              wireless networks, including coverage probability,
-              SINR thresholds, interference and
-              stochastic-geometry-based modeling.
-            </p>
-
-            <div class="tags">
-              <span class="tag">Wireless networks</span>
-              <span class="tag">MATLAB</span>
-              <span class="tag">Stochastic geometry</span>
-              <span class="tag">SINR</span>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- LEADERSHIP SECTION -->
-
-    <section id="leadership">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="kicker">Beyond the classroom</div>
-          <h2 class="section-title">Leadership & Initiatives</h2>
-        </div>
-
-        <div class="grid">
-
-          <article class="card">
-            <div class="type">Outreach Cell · IIT Kanpur</div>
-
-            <h3>Manager, Campus Events</h3>
-
-            <p>
-              Led a team of 40+ secretaries, coordinated
-              with 10+ stakeholders across DoRA and the
-              IITK Alumni Association, and supported
-              institute-wide outreach and alumni engagement.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="type">Alumni engagement</div>
-
-            <h3>Alumni Buddy Program</h3>
-
-            <p>
-              Helped execute a programme connecting 100+
-              students with 80+ alumni mentors for guidance
-              and engagement.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="type">Institute outreach</div>
-
-            <h3>Pan-India Open House</h3>
-
-            <p>
-              Contributed to expanding the initiative to
-              15+ cities, supporting outreach to
-              prospective students.
-            </p>
-          </article>
-
-          <article class="card">
-            <div class="type">Events & partnerships</div>
-
-            <h3>Startup Master Class & GCC Summit</h3>
-
-            <p>
-              Helped organise a Startup Master Class
-              bringing together 20+ investors and 50+
-              startups, and contributed to a framework
-              for future GCC summits with representatives
-              from 15+ GCCs.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS SECTION -->
-
-    <section id="skills">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="kicker">Tools of the trade</div>
-          <h2 class="section-title">Technical Skills</h2>
-        </div>
-
-        <div class="skills">
-
-          <span class="skill">Python</span>
-          <span class="skill">C</span>
-          <span class="skill">C++</span>
-          <span class="skill">HTML</span>
-          <span class="skill">CSS</span>
-          <span class="skill">Go</span>
-          <span class="skill">TypeScript</span>
-          <span class="skill">TensorFlow</span>
-          <span class="skill">NumPy</span>
-          <span class="skill">Pandas</span>
-          <span class="skill">Matplotlib</span>
-          <span class="skill">Seaborn</span>
-          <span class="skill">scikit-learn</span>
-          <span class="skill">NLTK</span>
-          <span class="skill">React</span>
-          <span class="skill">Node.js</span>
-          <span class="skill">Flask</span>
-          <span class="skill">Hugging Face</span>
-          <span class="skill">OpenCV</span>
-          <span class="skill">Git & GitHub</span>
-          <span class="skill">MATLAB</span>
-          <span class="skill">Cadence Virtuoso</span>
-          <span class="skill">AutoCAD</span>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-
-    <section id="contact">
-      <div class="wrap">
-
-        <div class="section-head">
-          <div class="kicker">Get in touch</div>
-          <h2 class="section-title">Let's connect.</h2>
-        </div>
-
-        <div class="panel contact">
-
-          <div>
-
-            <p>
-              I'm open to conversations about research,
-              software engineering, AI/ML projects and
-              meaningful collaborations. Feel free to
-              reach out.
-            </p>
-
-            <div class="contactlinks">
-
-              <a href="mailto:supriya24@iitk.ac.in">
-                Email · supriya24@iitk.ac.in
-              </a>
-
-              <a
-                href="https://github.com/supriya-301"
-                target="_blank"
-                rel="noopener"
-              >
-                GitHub ↗
-              </a>
-
-              <a href="resume.pdf" target="_blank" rel="noopener">
-                View résumé ↗
-              </a>
-
-               <a href="https://www.linkedin.com/feed/foryou/"
-               target="_blank"
-               rel="noopener"
-               >
-            LinkedIn ↗
-          </a>
-<!-- Add your actual LinkedIn profile URL here -->
-
-            </div>
-
-            <p style="font-size:.82rem;margin-top:14px">
-              LinkedIn profile link will be added once the
-              direct profile URL is available.
-            </p>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer>
-    <div class="wrap">
-      © <span id="year">2026</span> Supriya Yadav · Built with curiosity and code.
-    </div>
-  </footer>
+  </div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="wrap">
+  © <span id="year">2026</span> Supriya Yadav · Built with curiosity and code.
+</div>
+</footer>
 
 </body>
 </html>
