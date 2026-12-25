@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supriya | AI & Research Portfolio</title>
+<meta name="description" content="Personal portfolio of Supriya, undergraduate at IIT Kanpur, exploring AI, machine learning and intelligent systems.">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: Arial, sans-serif;
+  background:#0b1020;
+  color:#e5e7eb;
+  line-height:1.7;
+}
+a { color:inherit; text-decoration:none; }
+.container { width:88%; max-width:1100px; margin:auto; }
+nav {
+  position:sticky; top:0; z-index:10;
+  background:#0b1020ee;
+  border-bottom:1px solid #273249;
+  padding:18px 0;
+  backdrop-filter:blur(12px);
+}
+.nav { display:flex; justify-content:space-between; align-items:center; }
+.logo { font-size:22px; font-weight:bold; color:#fff; }
+.navlinks { display:flex; gap:22px; font-size:14px; color:#aebbd0; }
+.navlinks a:hover, .links a:hover { color:#60a5fa; }
+
+.hero { padding:110px 0 100px; }
+.tag {
+  display:inline-block; color:#93c5fd;
+  background:#172c4a; border:1px solid #31527d;
+  padding:6px 13px; border-radius:20px;
+  font-size:12px; letter-spacing:1px;
+}
+.hero h1 { font-size:clamp(42px,7vw,70px); line-height:1.12; margin:25px 0 15px; }
+.hero h1 span { color:#60a5fa; }
+.hero p { max-width:650px; color:#aebbd0; font-size:18px; }
+.buttons { display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; }
+.btn { padding:11px 20px; border-radius:7px; font-weight:bold; font-size:14px; }
+.primary { background:#3b82f6; color:white; }
+.secondary { border:1px solid #46536b; color:#e5e7eb; }
+section { padding:65px 0; border-top:1px solid #202b40; }
+.section-title { font-size:30px; margin-bottom:25px; color:white; }
+.section-intro { color:#aebbd0; margin-top:-15px; margin-bottom:25px; }
+.about { max-width:800px; color:#b8c3d5; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.card {
+  background:#111a2d; border:1px solid #29364d;
+  border-radius:12px; padding:23px;
+  transition:.2s;
+}
+.card:hover { border-color:#60a5fa; transform:translateY(-3px); }
+.card h3 { color:#fff; font-size:19px; margin-bottom:10px; }
+.card p { color:#aebbd0; font-size:14px; }
+.card .type { color:#60a5fa; font-size:12px; margin-bottom:10px; }
+.skills { display:flex; flex-wrap:wrap; gap:12px; }
+.skill {
+  background:#17243b; border:1px solid #314563;
+  padding:8px 14px; border-radius:7px;
+  color:#c9d9f2; font-size:14px;
+}
+.timeline { border-left:2px solid #3b82f6; padding-left:25px; }
+.timeline-item { margin-bottom:25px; }
+.timeline-item h3 { color:white; }
+.timeline-item p { color:#aebbd0; }
+.contact-box {
+  background:#111a2d; border:1px solid #29364d;
+  border-radius:12px; padding:30px;
+}
+.links { display:flex; gap:20px; flex-wrap:wrap; margin-top:20px; color:#93c5fd; }
+footer { text-align:center; padding:30px; color:#78869e; font-size:13px; }
+
+@media(max-width:700px) {
+  .nav { flex-direction:column; gap:12px; }
+  .navlinks { gap:12px; flex-wrap:wrap; justify-content:center; }
+  .grid { grid-template-columns:1fr; }
+  .hero { padding:75px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="container nav">
+    <a class="logo" href="#">SUPRIYA.</a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="container hero">
+  <span class="tag">UNDERGRADUATE · IIT KANPUR</span>
+  <h1>Hello, I'm <span>Supriya.</span></h1>
+  <p>
+    Exploring the intersection of Artificial Intelligence,
+    Machine Learning and Intelligent Autonomous Systems.
+    Interested in building impactful technologies through
+    research and engineering.
+  </p>
+  <div class="buttons">
+    <a href="#projects" class="btn primary">Explore My Work →</a>
+    <a href="#contact" class="btn secondary">Get in Touch</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">About Me</h2>
+    <p class="about">
+      I am a third-year undergraduate student at the Indian
+      Institute of Technology Kanpur. My interests span
+      Artificial Intelligence, Machine Learning, Large
+      Language Models and wireless communication systems.
+
+      I enjoy working on practical engineering problems,
+      experimenting with emerging technologies and exploring
+      how intelligent systems can solve real-world challenges.
+    </p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="container">
+    <h2 class="section-title">Research Interests</h2>
+    <p class="section-intro">Areas I am exploring and interested in researching.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Agentic AI & LLMs</h3>
+        <p>Intelligent agents, LLM applications, model fine-tuning,
+        autonomous reasoning and evaluation.</p>
+      </div>
+      <div class="card">
+        <h3>Autonomous Systems</h3>
+        <p>Natural-language-driven control, intelligent decision-making
+        and AI-powered autonomous applications.</p>
+      </div>
+      <div class="card">
+        <h3>Wireless Communications</h3>
+        <p>Terahertz communications, stochastic geometry,
+        network coverage and performance analysis.</p>
+      </div>
+      <div class="card">
+        <h3>Machine Learning</h3>
+        <p>Deep learning, computer vision, predictive modelling
+        and data-driven intelligent systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">Projects & Research</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="type">GENERATIVE AI · WEB DEVELOPMENT</div>
+        <h3>Web Genie</h3>
+        <p>Developed an AI-powered website generator using
+        LLMs, LoRA and QLoRA, with a Flask backend and
+        React frontend.</p>
+      </div>
+      <div class="card">
+        <div class="type">LLMs · AUTONOMOUS SYSTEMS</div>
+        <h3>Natural Language Command & Control for UAVs</h3>
+        <p>Explored integrating large language models with
+        ArduPilot to enable natural-language-based UAV
+        command and control.</p>
+      </div>
+      <div class="card">
+        <div class="type">WIRELESS COMMUNICATION · RESEARCH</div>
+        <h3>Terahertz Communication Simulations</h3>
+        <p>Worked on simulation-based performance analysis
+        of Terahertz wireless networks, including coverage
+        probability, SINR and stochastic geometry.</p>
+      </div>
+      <div class="card">
+        <div class="type">MACHINE LEARNING · COMPUTER VISION</div>
+        <h3>Pixel Persona</h3>
+        <p>Developed a CNN-based computer vision project
+        for image classification using deep learning.</p>
+      </div>
+      <div class="card">
+        <div class="type">FINANCE · DATA ANALYTICS</div>
+        <h3>Options Analytics</h3>
+        <p>Worked on a Nifty options-focused analytical
+        website as part of a summer project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills">
+      <span class="skill">Python</span>
+      <span class="skill">C++</span>
+      <span class="skill">C</span>
+      <span class="skill">Machine Learning</span>
+      <span class="skill">TensorFlow</span>
+      <span class="skill">Scikit-learn</span>
+      <span class="skill">NumPy</span>
+      <span class="skill">Pandas</span>
+      <span class="skill">Hugging Face</span>
+      <span class="skill">LoRA / QLoRA</span>
+      <span class="skill">Flask</span>
+      <span class="skill">React</span>
+      <span class="skill">MATLAB</span>
+      <span class="skill">OpenCV</span>
+      <span class="skill">Git & GitHub</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">Education & Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Indian Institute of Technology Kanpur</h3>
+        <p>Undergraduate Student · Third Year</p>
+        <p>Electrical Engineering</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Mastercard</h3>
+        <p>Incoming Associate Data Analyst Intern</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="contact-box">
+      <p>Interested in research collaborations,
+      internships and exciting technology projects?
+      Feel free to connect with me.</p>
+      <div class="links">
+        <a href="mailto:YOUR_EMAIL">Email</a>
+        <a href="YOUR_LINKEDIN_URL" target="_blank">LinkedIn</a>
+        <a href="https://github.com/supriya-301" target="_blank">GitHub</a>
+        <a href="YOUR_SCHOLAR_URL" target="_blank">Google Scholar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Supriya · Built with curiosity and code.
+</footer>
+
+</body>
+</html>
